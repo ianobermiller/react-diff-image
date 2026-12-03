@@ -100,6 +100,23 @@ test.describe("mobile split gestures", () => {
     });
 });
 
+test("fills a shrink-to-fit parent such as flex-col items-start", async ({ page }) => {
+    // Delay an uncached URL, so the first measurement happens before the image has loaded.
+    await page.route("**/diff.webp?uncached", async (route) => {
+        await page.waitForTimeout(300);
+        await route.continue();
+    });
+    await page.getByLabel("URL").fill("/diff.webp?uncached");
+    await page.getByLabel("Align start").check();
+    const img = page.getByRole("region", { name: regionName }).locator("img").first();
+    await expect
+        .poll(async () => {
+            const box = await img.boundingBox();
+            return box?.width ?? 0;
+        })
+        .toBeGreaterThan(100);
+});
+
 test("blend is named, keyboard accessible, and preserves opacity when resized", async ({ page }) => {
     await page.getByRole("button", { name: "Blend", exact: true }).click();
     const slider = page.getByRole("slider", { name: "Blend OLD and NEW" });

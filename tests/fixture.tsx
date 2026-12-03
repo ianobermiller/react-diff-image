@@ -13,6 +13,7 @@ function Fixture() {
     const [showDivider, setDivider] = useState(true);
     const [showFullSize, setFullSize] = useState(false);
     const [customLabels, setCustomLabels] = useState(false);
+    const [alignStart, setAlignStart] = useState(false);
     return (
         <>
             <label>
@@ -101,8 +102,25 @@ function Fixture() {
                     }}
                 />
             </label>
-            <section aria-label="Image comparison" style={{ width }}>
+            <label>
+                Align start
+                <input
+                    type="checkbox"
+                    checked={alignStart}
+                    onChange={(event) => {
+                        setAlignStart(event.currentTarget.checked);
+                    }}
+                />
+            </label>
+            <section
+                aria-label="Image comparison"
+                style={{
+                    width,
+                    ...(alignStart ? { alignItems: "flex-start", display: "flex", flexDirection: "column" } : {}),
+                }}
+            >
                 <ImageDiff
+                    key={String(alignStart)}
                     url={url}
                     mode={mode}
                     hasPadding={hasPadding}

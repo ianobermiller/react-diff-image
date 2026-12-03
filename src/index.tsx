@@ -169,7 +169,7 @@ export function ImageDiff({
     }
 
     return (
-        <div ref={rootRef} style={style}>
+        <div ref={rootRef} style={{ width: "100%", ...style }}>
             {comparison}
         </div>
     );
